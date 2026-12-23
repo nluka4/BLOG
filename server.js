@@ -1,7 +1,7 @@
 import express from "express";
 import cors from "cors";
 import { config } from "dotenv";
-// import { pool } from "./db.js";
+import { pool } from "./db.js";
 
 //this will take the config values
 config();
@@ -17,17 +17,38 @@ app.use(express.json());
 //enable cros origin requests
 app.use(cors());
 
-app.get("/", (req, res) => {
-  res.status(200).send("Pusenje kurca");
+app.get("/", async (req, res) => {
+  try {
+    const data = await pool.query(`SELECT * FROM schools`);
+    res.status(200).send(data.rows);
+  } catch (err) {
+    console.log(err);
+    res.sendStatus(500);
+  }
 });
 
-app.post("/", (req, res) => {
+app.post("/", async (req, res) => {
   console.log(req.body);
   const { name, location } = req.body;
 
-  res.status(200).send({
-    message: `YOUR KEYS WERE ${name},${location}`,
-  });
+  try {
+    await pool.query(`INSERT INTO schools(${name},${location})`);
+    res.status(200).send({ message: "Successfully addedd child" });
+  } catch (err) {
+    console.log(err);
+    res.sendStatus(500);
+  }
+});
+
+app.get("/setup", async (req, res) => {
+  try {
+    await pool.query(
+      "CRETE TABLE schools(id SERIAL PRIMARY KEY, name VARCHAR(100), address VARCHAR(100))",
+    );
+  } catch (err) {
+    console.log(err);
+    res.sendStatus(500);
+  }
 });
 
 app.listen(port, () => {

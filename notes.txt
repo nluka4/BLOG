@@ -33,3 +33,26 @@ Now the person when enters is the request, when he leaves is the response.
 Middlewares are a nice way to process requests in a chain way, while isolating the responsibility 
 (the code) to specific things in limited areas to avoid spreading the same logic in multiple 
 parts of your application.
+
+
+
+Docker
+
+Dockerfile -> creates an envirnoment for running our application
+
+FROM node:16   ===> pull the download for the node 
+
+WORKDIR /usr/src/app ===> set working dir
+
+COPY package*.json ./  ===> copy package and package-lock json files into a docker container 
+
+RUN npm install   ===> run npm install 
+
+COPY . . ===> we copy everything from our current folder into a working dir of the docker container
+
+EXPOSE 3000  ===> expose port 3000
+CMD ['npm','run','dev'] ===> execute the command npm run dev
+
+
+Docker compose yaml
+allows you to create multiple containers 
