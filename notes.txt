@@ -1,0 +1,4 @@
+dotenv dependency is installed for the sole purpose of making it possible to fetch the data from the .env files 
+bg is the postgress package which allows us to connect to the db to do queries 
+cors cross origin 
+joi schema validation, every request that comes to our controller should be validated 
