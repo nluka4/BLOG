@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import { config } from "dotenv";
 import { pool } from "./db.js";
+import userRouter from "./routes/user.route.js";
 
 //this will take the config values
 config();
@@ -16,6 +17,8 @@ app.use(express.json());
 
 //enable cros origin requests
 app.use(cors());
+
+app.use("/users", userRouter);
 
 app.get("/", async (req, res) => {
   try {
