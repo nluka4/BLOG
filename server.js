@@ -11,6 +11,7 @@ import commentRouter from "./routes/comment.route.js";
 import postRouter from "./routes/post.route.js";
 import errorHandling from "./middleware/errorHandler.js";
 import { createPostTable } from "./data/createPostTable.js";
+import { updatePostTable } from "./data/updatePostTable.js";
 
 const app = express();
 const port = process.env.PORT || 3001;
@@ -24,6 +25,8 @@ app.use(express.json());
 app.use(cors());
 //Create database
 createPostTable();
+//Update database
+// updatePostTable();
 
 //ROUTES
 // app.use("/users", userRouter);

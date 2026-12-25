@@ -16,9 +16,9 @@ const handleResponse = (res, status, message, data = null) => {
 };
 
 export const createPost = async (req, res, next) => {
-  const { title, author, text } = req.body;
+  const { title, author, text, category } = req.body;
   try {
-    const post = await createPostService(title, author, text);
+    const post = await createPostService(title, author, text, category);
     handleResponse(res, 201, "User created sucessfully", post);
   } catch (err) {
     next(err);
@@ -45,9 +45,14 @@ export const getPost = async (req, res, next) => {
 };
 
 export const updatePost = async (req, res, next) => {
-  const { title, author } = req.body;
+  const { title, author, category } = req.body;
   try {
-    const post = await updatePostService(title, author, req.params.id);
+    const post = await updatePostService(
+      title,
+      author,
+      category,
+      req.params.id,
+    );
     if (!post) return handleResponse(res, 404, "User not found");
     handleResponse(res, 201, "User created successfully", post);
   } catch (err) {
