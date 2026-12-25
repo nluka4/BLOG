@@ -1,5 +1,5 @@
 import { Pool } from "pg";
-
+//
 const dbpool = new Pool({
   host: "db",
   port: 5432,
@@ -8,4 +8,7 @@ const dbpool = new Pool({
   database: "db123",
 });
 
+dbpool.on("connect", () => {
+  console.log("Connection pool established with Dtabase");
+});
 export const pool = dbpool;
