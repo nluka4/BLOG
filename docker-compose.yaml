@@ -2,11 +2,18 @@ version: "3"
 services:
   db:
     image: postgres
+    ports:
+      - "127.0.0.1:5434:5432"
     environment:
       POSTGRES_PASSWORD: password123
       POSTGRES_USER: user123
       POSTGRES_DB: db123
   app:
+    build: .
     image: my-node-app
+    environment:
+      PORT: 3000
+      DB_HOST: db
+      DB_PORT: 5432
     ports:
       - 13000:3000

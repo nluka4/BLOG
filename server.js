@@ -1,14 +1,16 @@
+import { config } from "dotenv";
+
+//this will take the config values
+config();
+
 import express from "express";
 import cors from "cors";
-import { config } from "dotenv";
 import { pool } from "./db.js";
 import userRouter from "./routes/user.route.js";
 import commentRouter from "./routes/comment.route.js";
 import postRouter from "./routes/post.route.js";
 import errorHandling from "./middleware/errorHandler.js";
-
-//this will take the config values
-config();
+import { createPostTable } from "./data/createPostTable.js";
 
 const app = express();
 const port = process.env.PORT || 3001;
@@ -20,6 +22,8 @@ app.use(express.json());
 
 //enable cros origin requests
 app.use(cors());
+//Create database
+createPostTable();
 
 //ROUTES
 // app.use("/users", userRouter);

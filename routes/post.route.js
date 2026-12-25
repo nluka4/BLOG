@@ -9,9 +9,9 @@ import {
 
 const router = express.Router();
 
-router.post("/post", createPost);
-router.get("/post", getAllPosts);
-router.get("/post/:id", getPost);
-router.put("/post/:id", updatePost);
-router.delete("/post/:id", deletePost);
+router.post("/", createPost);
+router.get("/", getAllPosts);
+router.get("/:id", getPost);
+router.put("/:id", updatePost);
+router.delete("/:id", deletePost);
 export default router;

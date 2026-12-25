@@ -8,10 +8,10 @@ export const getPostByIdService = async (id) => {
   const result = await pool.query("SELECT * FROM posts where id = $1", [id]);
   return result.rows[0];
 };
-export const createPostService = async (title, author, text) => {
+export const createPostService = async (title, author, text = "") => {
   //in pg after using iNSERT query, than RETURN the added row (all columns)
   const result = await pool.query(
-    "INSERT into posts (title,author,email) VALUES ($1,$2,$3) RETURNING *",
+    "INSERT into posts (title,author,text) VALUES ($1,$2,$3) RETURNING *",
     [title, author, text],
   );
 
