@@ -10,7 +10,7 @@ import userRouter from "./routes/user.route.js";
 import commentRouter from "./routes/comment.route.js";
 import postRouter from "./routes/post.route.js";
 import errorHandling from "./middleware/errorHandler.js";
-import { createPostTable } from "./data/createPostTable.js";
+import { createPostTable } from "./data/createTable.js";
 import { updatePostTable } from "./data/updatePostTable.js";
 
 const app = express();
