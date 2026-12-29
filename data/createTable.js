@@ -35,8 +35,8 @@ export const createTable = async () => {
   const createComments = `
    CREATE TABLE IF NOT EXISTS comments (
       comment_id SERIAL PRIMARY KEY, 
-      post_id INT NOT NULL REFERENCES posts(post_id),
-      user_id INT NOT NULL REFERENCES users(user_id),
+      post_id INT REFERENCES posts(post_id) ON DELETE CASCADE,
+      user_id INT REFERENCES users(user_id) ON DELETE SET NULL,
       comment_body TEXT NOT NULL, 
       likes INT NOT NULL DEFAULT 0,
       dislikes INT NOT NULL DEFAULT 0,
@@ -44,11 +44,36 @@ export const createTable = async () => {
     )
   `;
 
+  const createCategories = `
+    CREATE TABLE IF NOT EXISTS categories (
+      category_id SERIAL PRIMARY KEY, 
+      name VARCHAR(100) NOT NULL  
+    )
+  `;
+
+  const createPostCategories = `
+    CREATE TABLE IF NOT EXISTS post_categories(
+      post_id INT,
+      category_id INT,
+      PRIMARY KEY(post_id, category_id),
+      FOREIGN KEY (post_id) REFERENCES posts(post_id) ON DELETE CASCADE,
+      FOREIGN KEY (category_id) REFERENCES categories(category_id) ON DELETE CASCADE
+    )
+  `;
+
+  /*
+    A foreign key with a cascade delete means that if a record in the parent table is deleted, 
+    then the corresponding records in the child table will automatically be deleted. This is 
+    called a cascade delete.
+  */
+
   try {
     await pool.query(userRolesEnum);
     await pool.query(createUsers);
     await pool.query(createPosts);
     await pool.query(createComments);
+    await pool.query(createCategories);
+    await pool.query(createPostCategories);
     console.log("User table created if not exists");
   } catch (error) {
     console.log("Error creating users table : ", error);
