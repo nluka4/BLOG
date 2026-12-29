@@ -10,8 +10,7 @@ import userRouter from "./routes/user.route.js";
 import commentRouter from "./routes/comment.route.js";
 import postRouter from "./routes/post.route.js";
 import errorHandling from "./middleware/errorHandler.js";
-import { createPostTable } from "./data/createTable.js";
-import { updatePostTable } from "./data/updatePostTable.js";
+import { createTable } from "./data/createTable.js";
 
 const app = express();
 const port = process.env.PORT || 3001;
@@ -24,7 +23,7 @@ app.use(express.json());
 //enable cros origin requests
 app.use(cors());
 //Create database
-createPostTable();
+createTable();
 //Update database
 // updatePostTable();
 
