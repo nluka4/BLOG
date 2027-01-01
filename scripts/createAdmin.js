@@ -18,9 +18,9 @@ const output = new Writable({
 const terminal = createInterface({ input: process.stdin, output, terminal: true });
 
 const ask = async (question, { secret = false } = {}) => {
-  process.stdout.write(question);
-  hidden = secret;
-  const answer = await terminal.question("");
+  const answering = terminal.question(question);
+  hidden = secret; // the question is on screen by now; only the typing is hidden
+  const answer = await answering;
   hidden = false;
   if (secret) process.stdout.write("\n");
   return answer.trim();

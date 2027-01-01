@@ -69,7 +69,11 @@ export const findById = async (id) => {
     `SELECT ${summary}, ${likes}, p.content FROM posts p WHERE p.post_id = $1`,
     [id],
   );
-  return rows[0];
+  if (!rows[0]) return undefined;
+  // Until a post has been published (or its address edited), the address follows the title.
+  const base = slugify(rows[0].title);
+  const auto_slug = !rows[0].published_at && rows[0].slug.replace(/-\d+$/, "") === base.replace(/-\d+$/, "");
+  return { ...rows[0], auto_slug };
 };
 
 // If "my-post" is taken, tries my-post-2, my-post-3...
