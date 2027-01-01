@@ -1,37 +1,14 @@
-import { config } from "dotenv";
-
-//this will take the config values
-config();
-
-import express from "express";
-import cors from "cors";
-import { pool } from "./db.js";
-import userRouter from "./routes/user.route.js";
-import commentRouter from "./routes/comment.route.js";
-import postRouter from "./routes/post.route.js";
-import errorHandling from "./middleware/errorHandler.js";
+import { app } from "./app.js";
+import { config } from "./config.js";
 import { createTable } from "./data/createTable.js";
+import { migrate } from "./data/migrate.js";
 
-const app = express();
-const port = process.env.PORT || 3001;
+// The tables must be ready before the first request, so wait for them.
+// If this fails the server stops with the real error instead of running half-broken.
+await createTable();
+await migrate();
 
-//middlewares
-app.use(errorHandling);
-//accept the request as json data format
-app.use(express.json());
-
-//enable cros origin requests
-app.use(cors());
-//Create database
-createTable();
-//Update database
-// updatePostTable();
-
-//ROUTES
-// app.use("/users", userRouter);
-// app.use("/comments", userRouter);
-app.use("/posts", postRouter);
-
-app.listen(port, () => {
-  console.log(`Server is running on port ${port}`);
+app.listen(config.port, (err) => {
+  if (err) throw err;
+  console.log(`Server is running on http://localhost:${config.port}`);
 });
