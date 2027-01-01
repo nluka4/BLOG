@@ -1,19 +1,40 @@
-version: "3"
 services:
   db:
-    image: postgres
+    image: postgres:19
+    restart: unless-stopped
     ports:
       - "127.0.0.1:5434:5432"
     environment:
-      POSTGRES_PASSWORD: password123
       POSTGRES_USER: user123
       POSTGRES_DB: db123
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    volumes:
+      # A named volume: posts survive "docker compose down".
+      - db_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user123 -d db123"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
   app:
     build: .
     image: my-node-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
     environment:
       PORT: 3000
       DB_HOST: db
       DB_PORT: 5432
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      APP_SECRET: ${APP_SECRET:-}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
     ports:
-      - 13000:3000
+      - "127.0.0.1:13000:3000"
+    volumes:
+      # The same folder "npm run dev" uses, so images show in both.
+      - ./uploads:/usr/src/app/uploads
+
+volumes:
+  db_data:

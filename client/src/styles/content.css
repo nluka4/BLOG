@@ -1,0 +1,228 @@
+/* How a post looks. Used by the public page and by the editor's canvas. */
+.content {
+  display: grid;
+  gap: 1.75rem;
+  color: var(--ink);
+  container-type: inline-size;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.cell {
+  grid-column: span 12;
+  min-width: 0;
+}
+.cell:empty {
+  display: none; /* a block left empty takes no space when stacked */
+}
+
+@container (min-width: 560px) {
+  .cell,
+  .cell:empty {
+    display: block;
+    grid-column: span var(--span);
+  }
+}
+
+.content h2,
+.content h3,
+.content h4 {
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.content h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  padding-top: 1rem;
+}
+.content h3 {
+  font-size: 1.5rem;
+  font-weight: 650;
+  padding-top: 0.5rem;
+}
+.content h4 {
+  font-size: 1.2rem;
+  font-weight: 650;
+}
+
+.prose {
+  overflow-wrap: break-word;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose > :last-child {
+  margin-bottom: 0;
+}
+.prose p,
+.prose ul,
+.prose ol {
+  margin: 0 0 1.1em;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.4em;
+}
+.prose li > p {
+  margin: 0 0 0.3em;
+}
+.prose li::marker {
+  color: var(--copper);
+}
+.prose a {
+  color: var(--link);
+  text-underline-offset: 0.2em;
+}
+.prose code {
+  font-family: var(--mono);
+  font-size: 0.87em;
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  background: var(--raised);
+}
+
+.content figure {
+  margin: 0;
+}
+.content figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.image img {
+  display: block;
+  width: 100%;
+  border-radius: 6px;
+}
+.image-small,
+.image-medium {
+  margin-inline: auto !important;
+}
+.image-small {
+  max-width: 45%;
+}
+.image-medium {
+  max-width: 72%;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+@container (min-width: 560px) {
+  .gallery {
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  }
+}
+.gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.video iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 6px;
+  background: var(--black);
+}
+
+.code {
+  margin: 0;
+  padding: 1.25rem 1.4rem;
+  overflow-x: auto;
+  border-radius: 6px;
+  background: var(--code-bg);
+  color: var(--cream);
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  tab-size: 2;
+}
+.code code {
+  font: inherit;
+}
+.hljs-comment,
+.hljs-quote {
+  color: #96a79d;
+  font-style: italic;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-tag,
+.hljs-name,
+.hljs-literal {
+  color: #dd9c76;
+}
+.hljs-string,
+.hljs-regexp,
+.hljs-addition {
+  color: #8cc9a6;
+}
+.hljs-number,
+.hljs-attr,
+.hljs-attribute,
+.hljs-built_in,
+.hljs-type {
+  color: #e6c189;
+}
+.hljs-title,
+.hljs-section,
+.hljs-selector-class {
+  color: #9fd0d6;
+}
+.hljs-deletion {
+  color: #ec9a8f;
+}
+
+.quote blockquote {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: pre-line;
+}
+.quote figcaption::before {
+  content: '— ';
+}
+
+.callout {
+  padding: 1rem 1.25rem;
+  border-radius: 6px;
+  background: var(--raised);
+}
+.callout strong {
+  display: block;
+  color: var(--link);
+}
+.callout p {
+  margin: 0;
+  white-space: pre-line;
+}
+.callout-warning {
+  background: var(--copper);
+  color: var(--black);
+}
+.callout-warning strong {
+  color: var(--black);
+}
+
+.content hr {
+  width: 100%;
+  margin: 0.5rem 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}

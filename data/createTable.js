@@ -67,15 +67,10 @@ export const createTable = async () => {
     called a cascade delete.
   */
 
-  try {
-    await pool.query(userRolesEnum);
-    await pool.query(createUsers);
-    await pool.query(createPosts);
-    await pool.query(createComments);
-    await pool.query(createCategories);
-    await pool.query(createPostCategories);
-    console.log("User table created if not exists");
-  } catch (error) {
-    console.log("Error creating users table : ", error);
-  }
+  await pool.query(userRolesEnum);
+  await pool.query(createUsers);
+  await pool.query(createPosts);
+  await pool.query(createComments);
+  await pool.query(createCategories);
+  await pool.query(createPostCategories);
 };

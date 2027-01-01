@@ -1,14 +1,26 @@
 import { Pool } from "pg";
-//
-const dbpool = new Pool({
-  host: process.env.DB_HOST || "localhost",
-  port: Number(process.env.DB_PORT) || 5434,
-  user: "user123",
-  password: "password123",
-  database: "db123",
+import { config } from "./config.js";
+
+export const pool = new Pool(config.db);
+
+// An idle connection can drop (for example when the database restarts).
+// Without this listener that would crash the whole server.
+pool.on("error", (err) => {
+  console.error("Lost an idle database connection:", err.message);
 });
 
-dbpool.on("connect", () => {
-  console.log("Connection pool established with Dtabase");
-});
-export const pool = dbpool;
+// Runs several queries as one unit: either all of them are saved or none.
+export const withTransaction = async (work) => {
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const result = await work(client);
+    await client.query("COMMIT");
+    return result;
+  } catch (err) {
+    await client.query("ROLLBACK");
+    throw err;
+  } finally {
+    client.release();
+  }
+};
