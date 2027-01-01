@@ -16,12 +16,14 @@ export const recordView = async ({ postId, visitor, source, device }) => {
   return rows[0].view_id;
 };
 
+// The view id is random and only known to that reader's browser, so it is proof enough.
+// (Their IP address is not: it changes when a phone goes from Wi-Fi to mobile data.)
 // GREATEST: reports can arrive late or twice, and progress never goes backwards.
-export const updateView = (viewId, visitor, seconds, scroll) =>
+export const updateView = (viewId, seconds, scroll) =>
   pool.query(
-    `UPDATE post_views SET seconds = GREATEST(seconds, $3), scroll_percent = GREATEST(scroll_percent, $4)
-     WHERE view_id = $1 AND visitor_hash = $2`,
-    [viewId, visitor, seconds, scroll],
+    `UPDATE post_views SET seconds = GREATEST(seconds, $2), scroll_percent = GREATEST(scroll_percent, $3)
+     WHERE view_id = $1`,
+    [viewId, seconds, scroll],
   );
 
 export const addLike = (postId, visitorId) =>

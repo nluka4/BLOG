@@ -60,7 +60,7 @@ export const recordView = async (req, res) => {
 
 export const reportProgress = async (req, res) => {
   const { view_id, seconds, scroll } = req.body;
-  await engagement.updateView(view_id, visitorHash(req), seconds, scroll);
+  await engagement.updateView(view_id, seconds, scroll);
   res.status(204).end();
 };
 

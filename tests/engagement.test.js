@@ -27,9 +27,9 @@ test("views: refreshes, bots and the admin are not counted twice or at all", asy
 
   const progress = (who, seconds, scroll) =>
     who("POST", "/api/views/progress", { view_id: first.data.view_id, seconds, scroll });
-  await progress(laptop, 60, 80);
-  await progress(laptop, 20, 10); // late report: must not lower the numbers
-  await progress(phone, 999, 100); // someone else's view: must be ignored
+  await progress(laptop, 20, 10);
+  await progress(blog.visitor("Same laptop, other network"), 60, 80); // still the same view
+  await progress(laptop, 30, 50); // late report: must not lower the numbers
 
   const data = await stats();
   assert.deepEqual(data.totals.views, { now: 2, before: 0 });
