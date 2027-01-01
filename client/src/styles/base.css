@@ -1,0 +1,92 @@
+/* The palette: cream #E3DCD2, copper #CC8B65, green #013328, black #100C0D.
+   Everything else is mixed from these four. */
+:root {
+  --cream: #e3dcd2;
+  --copper: #cc8b65;
+  --green: #013328;
+  --black: #100c0d;
+  --font: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+}
+
+[data-theme='green'] {
+  color-scheme: dark;
+  --bg: var(--green);
+  --raised: #0b4236;
+  --ink: var(--cream);
+  --ink-soft: #b3b9ae;
+  --line: #2a5549;
+  --link: #dfa27d;
+  --code-bg: var(--black);
+}
+
+[data-theme='cream'] {
+  color-scheme: light;
+  --bg: var(--cream);
+  --raised: #f0ebe4;
+  --ink: var(--black);
+  --ink-soft: #55504b;
+  --line: #c4bab0;
+  --link: #01503f;
+  --code-bg: var(--black);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+img {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
