@@ -58,6 +58,8 @@ npm run dev
 
 ## Before putting it online
 
+For Vercel, follow [docs/VERCEL.md](docs/VERCEL.md). On your own server:
+
 - Set strong, new values for `DB_PASSWORD` and `APP_SECRET`.
 - Serve it over HTTPS, behind a proxy such as nginx, Caddy or Cloudflare, and set `TRUST_PROXY=1`.
   Without it, every reader seems to have the same address, which spoils visitor counts and rate limits.
