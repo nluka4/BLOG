@@ -1,7 +1,7 @@
 import multer from "multer";
 import { HttpError } from "../lib/httpError.js";
 
-const MAX_MB = 10;
+const MAX_MB = 4; // Vercel refuses requests over 4.5 MB. The admin panel shrinks bigger photos first.
 
 const receive = multer({
   storage: multer.memoryStorage(),

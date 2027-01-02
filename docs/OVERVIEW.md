@@ -74,7 +74,7 @@ TypeScript reports an error for steps 3 to 5 until they're done.
 | `users`, `sessions` | the admin and where they're signed in |
 | `posts`, `categories`, `post_categories` | posts; one post can have several categories |
 | `comments` | wait as `pending` until approved |
-| `media` | uploaded images (the files are in `uploads/`) |
+| `media` | uploaded images (the files are in `uploads/`, or in Vercel Blob) |
 | `post_views` | one row per visit: source, device, seconds, scroll depth |
 | `post_likes`, `post_shares` | one like per reader; clicks on share links |
 | `searches` | what readers typed in the search box |
@@ -94,5 +94,5 @@ TypeScript reports an error for steps 3 to 5 until they're done.
 - Passwords are stored as scrypt hashes, sessions as hashes of a random cookie that JavaScript can't read.
 - Everything under `/api/admin` requires the admin (`routes/admin.route.js`).
 - Sign-in, comments and likes are rate limited.
-- Uploads are checked by their contents, renamed, and limited to 10 MB. SVG is refused because it can contain scripts.
+- Uploads are checked by their contents, renamed, and limited to 4 MB (the admin panel shrinks bigger photos first). SVG is refused because it can contain scripts.
 - All SQL values go through `$1, $2`, and post HTML is cleaned on the server.

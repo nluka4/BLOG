@@ -1,10 +1,8 @@
 import { randomUUID } from "node:crypto";
-import { mkdir, rm, writeFile } from "node:fs/promises";
-import path from "node:path";
-import { config } from "../config.js";
 import { cleanContent, contentToText } from "../lib/content.js";
 import { HttpError } from "../lib/httpError.js";
 import { respond } from "../lib/respond.js";
+import { deleteImage, saveImage } from "../lib/storage.js";
 import { detectImage } from "../middleware/upload.js";
 import { getAnalytics } from "../models/analyticsModel.js";
 import { listCategoryNames } from "../models/categoryModel.js";
@@ -66,33 +64,30 @@ export const deleteComment = async (req, res) => {
 };
 
 // ---- Media ----
-const withUrl = (item) => ({ ...item, url: `/uploads/${item.filename}` });
-
-export const getMedia = async (req, res) =>
-  respond(res, 200, "Media", (await media.listMedia()).map(withUrl));
+export const getMedia = async (req, res) => respond(res, 200, "Media", await media.listMedia());
 
 export const uploadMedia = async (req, res) => {
   const type = req.file && detectImage(req.file.buffer);
   if (!type) throw new HttpError(400, "Choose a JPG, PNG, WebP, GIF or AVIF image");
-  // The name on disk is ours, never the uploader's.
+  // The stored name is ours, never the uploader's.
   const filename = `${randomUUID()}.${type.ext}`;
-  await mkdir(config.uploadsDir, { recursive: true });
-  await writeFile(path.join(config.uploadsDir, filename), req.file.buffer);
+  const url = await saveImage(filename, req.file.buffer, type.mime);
   const item = await media.addMedia({
     filename,
+    url,
     // Browsers send the name as UTF-8 but multer reads it as latin1.
     originalName: Buffer.from(req.file.originalname, "latin1").toString("utf8"),
     mime: type.mime,
     size: req.file.size,
   });
-  respond(res, 201, "Image uploaded", withUrl({ ...item, used_in: 0 }));
+  respond(res, 201, "Image uploaded", { ...item, used_in: 0 });
 };
 
 export const deleteMedia = async (req, res) => {
   const item = found((await media.listMedia()).find((m) => m.media_id === Number(req.params.id)), "Image");
   if (item.used_in > 0) throw new HttpError(409, "This image is used in a post. Remove it there first.");
   await media.deleteMedia(item.media_id);
-  await rm(path.join(config.uploadsDir, item.filename), { force: true });
+  await deleteImage(item);
   respond(res, 200, "Image deleted");
 };
 
