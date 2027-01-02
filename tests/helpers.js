@@ -6,6 +6,9 @@ import pg from "pg";
 // Starts the real app against its own temporary database, so the tests
 // never touch your blog's data and the test files can run side by side.
 export const startBlog = async (name) => {
+  // Never let the tests reach a hosted database or image store, even if .env names one.
+  for (const key of ["DATABASE_URL", "BLOB_STORE_ID", "BLOB_READ_WRITE_TOKEN"]) process.env[key] = "";
+
   const database = `blog_test_${name}`;
   const { config } = await import("../config.js");
 

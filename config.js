@@ -7,9 +7,13 @@ import path from "node:path";
 // "dotenv/config" is imported first, so .env is loaded before anything reads it.
 const root = path.dirname(fileURLToPath(import.meta.url));
 
+const onVercel = Boolean(process.env.VERCEL); // Vercel sets this itself
+
 export const config = {
+  onVercel,
   port: Number(process.env.PORT) || 3000,
-  db: {
+  // A hosted database gives one address with everything in it. Without it: the Docker database.
+  db: process.env.DATABASE_URL ? { connectionString: process.env.DATABASE_URL } : {
     host: process.env.DB_HOST || "localhost",
     port: Number(process.env.DB_PORT) || 5434,
     user: process.env.DB_USER || "user123",
@@ -19,8 +23,10 @@ export const config = {
   // Mixed into visitor hashes. Without it in .env, a random one is used until restart.
   secret: process.env.APP_SECRET || randomBytes(32).toString("hex"),
   // How many proxies (nginx, Cloudflare...) sit in front of the app. 0 = none.
-  trustProxy: Number(process.env.TRUST_PROXY) || 0,
+  trustProxy: Number(process.env.TRUST_PROXY) || (onVercel ? 1 : 0),
   uploadsDir: process.env.UPLOADS_DIR || path.join(root, "uploads"),
+  // Vercel sets one of these when a Blob store is connected to the project.
+  useBlob: Boolean(process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN),
   clientDir: path.join(root, "client", "dist"),
   sessionDays: 14,
 };
