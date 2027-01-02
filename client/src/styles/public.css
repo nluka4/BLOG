@@ -119,8 +119,22 @@
   opacity: 0.6;
 }
 .post-item {
+  position: relative;
+  isolation: isolate;
   padding: 2.25rem 0;
   border-top: 1px solid var(--line);
+}
+/* The hover background, a little wider than the text so the text doesn't touch its edge. */
+.post-item::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 -1.25rem;
+  border-radius: 8px;
+  transition: background-color 0.15s;
+}
+.post-item:hover::before {
+  background: var(--raised);
 }
 .post-item h2 {
   margin: 0;
@@ -134,9 +148,30 @@
 .post-item h2 a {
   color: inherit;
   text-decoration: none;
+  transition: color 0.15s;
 }
-.post-item h2 a:hover {
+.post-item:hover h2 a {
   color: var(--link);
+}
+/* Stretches the title's link over the whole post, so a click anywhere opens it.
+   It stays one ordinary link: screen readers, middle click and "copy link" keep working. */
+.post-item h2 a::after {
+  content: '';
+  position: absolute;
+  inset: 0 -1.25rem;
+  border-radius: 8px;
+}
+.post-item h2 a:focus-visible {
+  outline: none;
+}
+.post-item h2 a:focus-visible::after {
+  outline: 2px solid var(--copper);
+  outline-offset: -2px;
+}
+/* Categories lie above that link, so they still open their own page. */
+.post-item .tag {
+  position: relative;
+  z-index: 1;
 }
 .post-item > div > p:last-child {
   margin-bottom: 0;
