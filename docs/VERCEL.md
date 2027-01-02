@@ -1,7 +1,7 @@
 # Putting the blog on Vercel
 
-On Vercel the blog needs three things your computer gives it for free: a database, a place for
-images, and a secret. You set them up once. After that, every push to the connected branch deploys.
+On Vercel the blog needs two things your computer gives it for free: a database and a place for
+images. You set them up once. After that, every push to the connected branch deploys.
 
 ## 1. Database
 
@@ -16,24 +16,14 @@ images, and a secret. You set them up once. After that, every push to the connec
    images, and it can't be changed later.
 2. Connect it to the same project. This adds `BLOB_STORE_ID` for you.
 
-## 3. Secret
-
-Create a random value on your computer:
-
-```
-node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-```
-
-In **Settings > Environment Variables** add it as `APP_SECRET`. Don't reuse the one in `.env`.
+## 3. Deploy
 
 Leave the build and install commands in Vercel's settings alone; `vercel.json` sets them.
-
-## 4. Deploy
 
 Push, or press **Redeploy** on the last deployment. New variables only apply to new deployments.
 The build creates the tables by itself.
 
-## 5. Your admin account
+## 4. Your admin account
 
 The hosted database starts empty. Copy its connection address from Neon (open the
 database under **Storage**; Vercel itself may hide the saved value). Then run this in PowerShell, in
@@ -51,7 +41,7 @@ Don't put this address in `.env`: then `npm run dev` would change your real blog
 
 | What you see | What to do |
 |---|---|
-| The build says `DATABASE_URL` or `APP_SECRET` is missing | Steps 1 and 3, then redeploy |
+| The build says `DATABASE_URL` is missing | Step 1, then redeploy |
 | "Connect a public Blob store..." when uploading | Step 2, then redeploy |
 | "Unexpected end of form" when uploading | Add the variable `NODEJS_HELPERS` with the value `0`, then redeploy |
 | "Something went wrong on the server" | The real error is in Vercel under **Logs** |

@@ -1,5 +1,5 @@
 import "dotenv/config";
-import { randomBytes } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
@@ -20,8 +20,11 @@ export const config = {
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME || "db123",
   },
-  // Mixed into visitor hashes. Without it in .env, a random one is used until restart.
-  secret: process.env.APP_SECRET || randomBytes(32).toString("hex"),
+  // Mixed into visitor hashes. Without APP_SECRET it is made from the hosted database's address,
+  // which is just as private and never changes between restarts. Without either it is random.
+  secret:
+    process.env.APP_SECRET ||
+    createHash("sha256").update(process.env.DATABASE_URL || randomBytes(32)).digest("hex"),
   // How many proxies (nginx, Cloudflare...) sit in front of the app. 0 = none.
   trustProxy: Number(process.env.TRUST_PROXY) || (onVercel ? 1 : 0),
   uploadsDir: process.env.UPLOADS_DIR || path.join(root, "uploads"),

@@ -4,11 +4,9 @@ import { cpSync, rmSync } from "node:fs";
 import path from "node:path";
 
 // Stop here with a clear message rather than publishing a blog that can't work.
-for (const name of ["DATABASE_URL", "APP_SECRET"]) {
-  if (!process.env[name]) {
-    console.error(`${name} is missing. Add it in Vercel under Settings > Environment Variables. See docs/VERCEL.md`);
-    process.exit(1);
-  }
+if (!process.env.DATABASE_URL) {
+  console.error("DATABASE_URL is missing. Connect a database to this project in Vercel under Storage. See docs/VERCEL.md");
+  process.exit(1);
 }
 
 execSync("npm run build", { stdio: "inherit" });
