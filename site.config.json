@@ -1,4 +1,9 @@
 {
   "title": "Luka Nikolic",
-  "tagline": "Notes on building things for the web."
+  "tagline": "Notes on building things for the web.",
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/luka-nikolic-750211250/",
+    "github": "https://github.com/nluka4",
+    "email": "nluka9943@gmail.com"
+  }
 }
